@@ -1,0 +1,22 @@
+<html>
+    <body>
+         <script>
+            function fetchresult(){
+                new Promise((resolve) => {
+                    const obj = {
+                        name: "Adithya",
+                        age: 20
+                    }
+                    resolve("Data fetched successfully");
+                });
+            }
+          async function diplayuser(){
+            const result = await fetchresult();
+            console.log(result.name);
+            console.log(result.age);
+           }
+            diplayuser();
+            console.log("script end");
+         </script>
+    </body>
+</html>

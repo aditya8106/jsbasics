@@ -1,0 +1,18 @@
+<html>
+    <body>
+        <input type="text"  id="name" placeholder="Enter your name">
+        <button onclick="greetme()">greet me</button>
+        
+        <p id="greeting"></p>
+        <SCript> 
+            function greetme() {
+                let name = document.getElementById("name").value;
+                if (name) {
+                    document.getElementById("greeting").innerHTML = "Hello, " + name+ "welcome!";
+                } else {
+                    document.getElementById("greeting").innerHTML = "Please enter your name.";
+                }
+            }
+        </SCript>
+    </body>
+</html>

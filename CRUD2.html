@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Post Manager (CRUD)</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, button { margin: 5px 0; padding: 6px; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 5px 0; background: #f3f3f3; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+
+  <h2>All Posts</h2>
+  <button onclick="fetchPosts()">Load Posts</button>
+  <ul id="postList"></ul>
+
+  <hr>
+
+  <h3>Create Post</h3>
+  <input type="text" id="createTitle" placeholder="Title">
+  <input type="text" id="createBody" placeholder="Body">
+  <button onclick="createPost()">Create</button>
+
+  <hr>
+
+  <h3>Update Post</h3>
+  <input type="number" id="updateId" placeholder="Post ID">
+  <input type="text" id="updateTitle" placeholder="New Title">
+  <input type="text" id="updateBody" placeholder="New Body">
+  <button onclick="updatePost()">Update</button>
+
+  <hr>
+
+  <h3>Delete Post</h3>
+  <input type="number" id="deleteId" placeholder="Post ID">
+  <button onclick="deletePost()">Delete</button>
+
+  <script>
+    const API_URL = 'https://jsonplaceholder.typicode.com/posts';
+    function fetchPosts() {
+      fetch(API_URL)
+        .then(res => res.json())
+        .then(posts => {
+          const list = document.getElementById('postList');
+          list.innerHTML = '';
+          posts.slice(0, 5).forEach(post => {
+            const li = document.createElement('li');
+            li.textContent = `ID: ${post.id} | ${post.title}`;
+            list.appendChild(li);
+          });
+        });
+    }
+    function createPost() {
+      const title = document.getElementById('createTitle').value;
+      const body = document.getElementById('createBody').value;
+
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, body, userId: 1 })
+      })
+        .then(res => res.json())
+        .then(post => {
+          alert(`Created Post: ID ${post.id}`);
+          fetchPosts();
+        });
+    }
+    function updatePost() {
+      const id = document.getElementById('updateId').value;
+      const title = document.getElementById('updateTitle').value;
+      const body = document.getElementById('updateBody').value;
+
+      fetch(`${API_URL}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, title, body, userId: 1 })
+      })
+        .then(res => res.json())
+        .then(post => {
+          alert(`Updated Post: ID ${post.id}`);
+          fetchPosts();
+        });
+    }
+    function deletePost() {
+      const id = document.getElementById('deleteId').value;
+
+      fetch(`${API_URL}/${id}`, {
+        method: 'DELETE'
+      })
+        .then(res => {
+          if (res.ok) {
+            alert(`Deleted Post ID: ${id}`);
+            fetchPosts();
+          } else {
+            throw new Error("Delete failed");
+          }
+        })
+        .catch(err => alert(err.message));
+    }
+  </script>
+</body>
+</html>

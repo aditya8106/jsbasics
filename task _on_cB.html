@@ -1,0 +1,40 @@
+<html>
+    <body>
+        
+        <script>
+        function crackEggs(callback) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log("🥚 Eggs cracked");
+            resolve("cracked eggs");
+        }, 1000);
+        });
+}
+
+function cookEggs(input, callback) {
+    return new Promise((resolve) => {
+  setTimeout(() => {
+    console.log("🍳 Eggs cooked");
+    resolve("cooked eggs");
+  }, 1000);
+});
+}
+
+function serveBreakfast(input, callback) {
+    return new Promise((resolve) => {
+  setTimeout(() => {
+    console.log("🍽️ Breakfast served");
+    resolve("served breakfast");
+  }, 1000);
+});
+}
+async function prepareBreakfast() {
+    const result1 = await crackEggs(); 
+    const result2 = await cookEggs(result1);
+    const finalResult = await serveBreakfast(result2);
+    console.log(finalResult);
+}
+prepareBreakfast();
+        </script>
+    </body>
+</html>

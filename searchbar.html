@@ -1,0 +1,15 @@
+<input type="text" id="search" placeholder="Search..." />
+<ul id="results"></ul>
+
+<script>
+  const items = ["Apple", "Banana", "Orange", "Grapes", "Pineapple"];
+  const search = document.getElementById("search");
+  const results = document.getElementById("results");
+
+  search.addEventListener("input", () => {
+    const input = search.value.toLowerCase();
+    const filtered = items.filter(item => item.toLowerCase().includes(input));
+    
+    results.innerHTML = filtered.map(item => `<li>${item}</li>`).join("");
+  });
+</script>

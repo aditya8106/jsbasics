@@ -1,0 +1,36 @@
+<html>
+    <body>
+        
+        <script>
+function Current(Currentuser, Currentpass) {
+        let attempts = 0;
+        let isLocked = false;
+
+         return function login(username, password) {
+            if (isLocked) {
+                console.log("Account is locked due to too many failed attempts.");
+                return;
+            }
+            
+            if (username === Currentuser && password === Currentpass) {
+                console.log("Login successful!");
+                attempts = 0;
+            } else {
+                console.log("Invalid username or password.");
+                attempts++;
+                if (attempts >= 3) {
+                    isLocked = true;
+                    console.log("Account locked due to too many failed attempts.");
+                } else {
+                    console.log(`You have ${3 - attempts} attempts left.`);
+                }
+            }
+        }
+    }
+    
+        const logged = Current("aditya", "wrongpass");
+        console.log(logged("aditya", "wrongpas1"));
+        console.log(logged("aditya", "wrongpass"));
+        </script>
+    </body>
+</html>

@@ -1,0 +1,23 @@
+<html>
+    <head>
+        <title>p1 doc</title>
+    </head>
+    <body>
+        <p>please subscribe my youtube channle</p>
+        <button onclick="Subscribe()" class="sub">subscribe</button>
+    </body>
+    <script> 
+    function Subscribe(){
+        const ButtonElement = document.querySelector('sub');
+
+        if( ButtonElement.innerText === 'subscribe'){
+            ButtonElement.innerHTML= 'subscribed'} else {
+                ButtonElement.innerHTML='subscribe';
+            }
+
+
+
+
+    }
+    </script>
+</html>

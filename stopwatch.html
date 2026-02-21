@@ -1,0 +1,43 @@
+<html>
+    <body>
+        <div id="displaytime"></div>
+        <button onclick="start()">start</button>
+        <button onclick="stop()">stop</button>
+        <button onclick="reset()">reset</button>
+        <script>
+            let timer;
+            let seconds = 0;
+            let isRunning = false;
+
+            function start() {
+                if (!isRunning) {
+                    isRunning = true;
+                    timer = setInterval(() => {
+                        seconds++;
+                        document.getElementById("displaytime").innerText = formatTime(seconds);
+                    }, 1000);
+                }
+            }
+
+            function stop() {
+                isRunning = false;
+                clearInterval(timer);
+            }
+
+            function reset() {
+                isRunning = false;
+                clearInterval(timer);
+                seconds = 0;
+                document.getElementById("displaytime").innerText = formatTime(seconds);
+            }
+
+            function formatTime(sec) {
+                const hours = Math.floor(sec / 3600);
+                const remainingMinutes = Math.floor((sec % 3600) / 60);
+                const minutes = Math.floor(sec / 60);
+                const remainingSeconds = sec % 60;
+                return `${hours < 10 ? '0' +hours:hours }:${minutes < 10 ? '0' + minutes : minutes}:${remainingSeconds < 10 ? '0' + remainingSeconds : remainingSeconds}`;
+            }
+        </script>
+    </body>
+</html>

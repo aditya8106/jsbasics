@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TODO LIST</title>
+        <style>
+        
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        text-align: center;
+        margin: 20px;
+    }
+
+    p {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    input {
+        padding: 8px;
+        margin: 5px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button {
+        padding: 8px 12px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background-color: #218838;
+    }
+
+    .list2 {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .list2 div {
+        display: inline-block;
+        width: 150px;
+        padding: 8px;
+        margin: 5px;
+        background-color: white;
+        border-radius: 5px;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .list2 button {
+        background-color: #dc3545;
+        padding: 5px 10px;
+    }
+
+    .list2 button:hover {
+        background-color: #c82333;
+    }
+</style>
+
+
+        </style>
+    </head>
+
+    <body>
+        <p>Todo List</p>
+        <input placeholder="Todo list" class="input2"
+        onkeydown="if(event.key==='Enter'){
+            addTotal();
+            }"
+        >
+        <input type="date" class="date"
+        
+        >
+        <button onclick="addTotal()">Add</button>
+        <button id="Show" onclick="showAll()">Show all</button>
+        <p class="list"></p>
+        <div class="list2"></div>
+
+        <script>
+            const todoList = [
+            ];
+
+            displayTodoList();
+
+            function displayTodoList() {
+                let todoListHTML = '';
+
+                for (let i = 0; i < todoList.length; i++) {
+                    const todoObject = todoList[i];
+                    const name = todoObject.name;
+                    const dueDate = todoObject.duedate; 
+
+                    const html = `
+                        <div>${name}</div> 
+                        <div>${dueDate}</div> 
+                        <button onclick="deleteTodo(${i})">Delete</button>
+                    `;
+                    todoListHTML += html;
+                }
+
+                document.querySelector('.list2').innerHTML = todoListHTML;
+            }
+
+            function addTotal() {
+                let inputElement = document.querySelector('.input2');
+                const name = inputElement.value;
+
+                const duedate = document.querySelector('.date');
+                const dueDate = duedate.value;
+
+                if (name && dueDate) {
+                    todoList.push({ name, duedate: dueDate });
+                    localStorage.setItem('todoList', JSON.stringify(todoList));
+
+
+                    inputElement.value = '';
+                    duedate.value = '';
+
+                    displayTodoList();
+                } else {
+                    alert('Please enter both the task and due date!');
+                }
+            }
+
+            function deleteTodo(index) {
+                todoList.splice(index, 1);
+
+                displayTodoList();
+            }
+            function showAll() {
+                const todoListFromStorage = localStorage.getItem('todoList');
+                if (todoListFromStorage) {
+                    const parsedTodoList = JSON.parse(todoListFromStorage);
+                    todoList.length = 0; 
+                    todoList.push(...parsedTodoList); 
+                    displayTodoList();
+                } else {
+                    alert('No tasks found in storage!');
+                }
+            }
+            window.onload = function () {
+  showAll();
+};
+
+          
+        </script>
+    </body>
+</html>

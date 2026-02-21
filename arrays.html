@@ -1,0 +1,29 @@
+<html>
+    <head>
+        <title>array list</title>
+    </head>
+
+    <body>
+        <p>todo lit</p>
+        <input placeholder="todo list" class="input2"
+        >
+        <button onclick="addTotal()">add</button>
+        <p class="list"></p>
+        <div class="list2"></div>
+        <script>
+            const todoList = [];
+            
+            function  addTotal(){
+             let inputElement = document.querySelector('.input2');
+
+                const name = inputElement.value;
+                todoList.push(name);
+                document.querySelector('.list2').innerHTML=todoList;
+                console.log(todoList);
+             
+               inputElement.value = ''; 
+          } 
+          
+        </script>
+    </body>
+</html>

@@ -1,0 +1,52 @@
+<html>
+    <body>
+        
+        <script>
+
+            class Movie {
+    constructor(title, director) {
+        this.title = title;
+        this.director = director;
+        this.watched = false;
+    }
+
+    markAsWatched() {
+        this.watched = true;
+    }
+   remove () {
+        this.watched = false;
+        this.movie.remove(movie);
+    }
+}
+
+class MovieLibrary {
+    constructor() {
+        this.movies = [];
+    }
+
+    addMovie(movie) {
+        this.movies.push(movie);
+    }
+
+    showMovies() {
+        this.movies.forEach(movie => {
+            console.log(`${movie.title} by ${movie.director} - Watched: ${movie.watched}`);
+        });
+    }
+}
+const myMovieLibrary = new MovieLibrary();
+const movie1 = new Movie("Inception", "Christopher Nolan");
+const movie2 = new Movie("The Matrix", "Lana Wachowski");
+
+myMovieLibrary.addMovie(movie1);
+myMovieLibrary.addMovie(movie2);
+movie1.markAsWatched();
+myMovieLibrary.showMovies();
+if(movie1.markAsWatched()){
+    movie1.remove();
+    myMovieLibrary.showMovies();
+}
+
+        </script>
+    </body>
+</html>

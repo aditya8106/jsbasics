@@ -1,0 +1,21 @@
+<html>
+    <head>
+        <title>documents</title>
+    </head>
+
+<body>
+    <p>you tube</p>
+    <button onclick="chanGed();"  class="button">hello</button>
+</body>
+<script>
+    function chanGed(){
+        let buttonElement = document.querySelector('.button');
+        if (buttonElement.innerHTML === 'hello')
+        {
+            buttonElement.innerHTML  = 'hii';
+        }else{
+            buttonElement.innerHTML = 'hello';
+        }
+    }
+      </script> 
+</html>

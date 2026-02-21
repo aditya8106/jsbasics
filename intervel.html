@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <script>
+      console.log("1. Script start");
+
+      setTimeout(() => {
+        console.log("5. Timeout 1 (0ms)");
+      }, 0);
+
+      Promise.resolve().then(() => {
+        console.log("3. Promise 1 resolved");
+      });
+
+      setTimeout(() => {
+        console.log("6. Timeout 2 (100ms)");
+      }, 100);
+
+      let count = 0;
+      const intervalId = setInterval(() => {
+        console.log(`7. Interval count: ${++count}`);
+        if (count === 3) {
+          clearInterval(intervalId);
+          console.log("8. Interval cleared");
+        }
+      }, 100);
+
+      Promise.resolve().then(() => {
+        console.log("4. Promise 2 resolved");
+      });
+
+      console.log("2. Script end");
+    </script>
+  </body>
+</html>

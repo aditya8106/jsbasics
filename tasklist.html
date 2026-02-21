@@ -1,0 +1,22 @@
+<html>
+    <body>
+        <button onclick="Show()">show task</button>
+        <button onclick="Clear()">clear</button>
+        <ul id="list"></ul>
+        <script>
+            
+             function Show(){
+                 let tasks = ["slep", "eat", "study", "play"]
+                let list= document.getElementById("list")
+                for( let i=0; i<tasks.length; i++){
+                    list.innerHTML += `<li>${tasks[i]}</li>`;
+                }
+             }
+                function Clear(){
+                    let list = document.getElementById("list")
+                    list.innerHTML = "";
+                }
+            
+             </script>
+    </body>
+</html>

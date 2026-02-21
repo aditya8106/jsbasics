@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <h1 id="count"></h1>
+        <button id="incriment" onclick="incriment()">+</button>
+        <button id="decriment" onclick="decriment()">-</button>
+        <button onclick="Reset()">reset</button>
+        <script>
+            
+            let num= 0;
+            function Element(){
+                document.getElementById("count").innerText= num;
+            }
+
+            function incriment(){
+                num=num+1;
+                document.getElementById("count").innerText= num;
+                Element();
+            }
+
+            function decriment(){
+                num=num-1;
+                document.getElementById("count").innerText= num;
+                Element();
+                if( num  == -1){
+                    alert("is you want to negative values")
+                    
+                }
+                
+            
+            }
+            function  Reset(){
+                num = 0;
+                document.getElementById("count").innerText= num;
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amazon Shipping Calculator</title>
+</head>
+<body>
+    <p>Amazon Shipping Calculator</p>
+    <input placeholder="Cost of product" id="input1" 
+    onkeydown="if(event.key==='Enter'){
+        calculateTotal();
+        }" >
+    <button onclick="calculateTotal()">Calculate</button>
+    <p class="pricetotal"></p>
+    <script>
+        function calculateTotal() {
+            let inputElement = document.querySelector('#input1');
+            let cost = Number(inputElement.value);
+           
+            if (cost < 40) {
+                cost = cost + 10;
+            }
+            document.querySelector('.pricetotal').innerHTML = '$'+cost;
+        }
+        
+        
+    </script>
+</body>
+</html>

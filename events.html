@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Practice App</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input, select, button { margin: 10px 0; padding: 5px; }
+  </style>
+</head>
+<body>
+
+  <h2>Live Username Display (`input`)</h2>
+  <input type="text" id="nameInput" placeholder="Type your name..." />
+  <p id="nameDisplay">Hello, </p>
+
+  <h2>Select City (`change`)</h2>
+  <select id="citySelect">
+    <option value="">-- Select a city --</option>
+    <option value="Hyderabad">Hyderabad</option>
+    <option value="Mumbai">Mumbai</option>
+    <option value="Bangalore">Bangalore</option>
+  </select>
+
+  <h2>Button Click (`click`)</h2>
+  <button id="clickBtn">Click Me</button>
+
+  <h2>Form Submission (`submit`)</h2>
+  <form id="myForm">
+    <input type="text" id="formName" placeholder="Enter your name" required />
+    <button type="submit" id="submitBtn">Submit</button>
+  </form>
+
+  <h2>Key Press Logger (`keydown`)</h2>
+  <input type="text" id="keyLogger" placeholder="Type here..." />
+
+  <script>
+    const nameInput = document.getElementById("nameInput");
+    const nameDisplay = document.getElementById("nameDisplay");
+
+    nameInput.addEventListener("input", () => {
+      const value = nameInput.value;
+      nameDisplay.textContent = "Hello, " + value;
+    });
+    const citySelect = document.getElementById("citySelect");
+
+    citySelect.addEventListener("change", () => {
+      const city = citySelect.value;
+      if (city) {
+        alert("You selected: " + city);
+      }
+    });
+    const clickBtn = document.getElementById("clickBtn");
+
+    clickBtn.addEventListener("click", () => {
+      alert("Thanks for clicking!");
+    });
+    const form = document.getElementById("myForm");
+    const formName = document.getElementById("formName");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); 
+      const name = formName.value.trim();
+      if (name) {
+        alert("Form submitted: " + name);
+        formName.value = "";
+        nameDisplay.textContent = "Hello, ";
+      }
+    });
+    const keyLogger = document.getElementById("keyLogger");
+
+    keyLogger.addEventListener("keydown", (event) => {
+      console.log("You pressed: " + event.key);
+    });
+  </script>
+
+</body>
+</html>

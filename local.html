@@ -1,0 +1,17 @@
+<input type="text" id="nameInput" placeholder="Enter your name">
+<button onclick="saveName()">Save</button>
+<button onclick="showName()">Show</button>
+<p id="output"></p>
+
+<script>
+  function saveName() {
+    const name = document.getElementById("nameInput").value;
+    localStorage.setItem("username", name);
+    alert("Name saved!");
+  }
+
+  function showName() {
+    const savedName = localStorage.getItem("username");
+    document.getElementById("output").innerText = "Hello, " + savedName;
+  }
+</script>

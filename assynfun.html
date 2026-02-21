@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <script>
+      console.log("1. Script started");
+
+      setTimeout(() => {
+        console.log("5. setTimeout callback (0ms)");
+      }, 0);
+
+      async function example() {
+        console.log("2. Inside async function");
+
+        const result = await new Promise((resolve) => {
+          console.log("3. Inside Promise before resolving");
+          resolve("6. Promise resolved value");
+        });
+
+        console.log(result); 
+        console.log("7. After await");
+      }
+
+      example();
+
+      Promise.resolve().then(() => {
+        console.log("4. Microtask from Promise.then");
+      });
+
+      console.log("8. Script ended");
+    </script>
+  </body>
+</html>

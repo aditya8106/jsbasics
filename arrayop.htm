@@ -1,0 +1,18 @@
+<html>
+    <body>
+        <script>
+            const students = [
+  { name: "Avi", marks: 90 },
+  { name: "Sam", marks: 75 },
+  { name: "Rita", marks: 82 }
+];
+const highScorers = students
+  .filter(student => student.marks > 80);
+  console.log(highScorers);
+const names = highScorers.map(student => student.name);
+console.log(names);
+const totalMarks = students.reduce((sum, student) => sum + student.marks/students.length, 0);
+console.log(totalMarks);
+        </script>
+    </body>
+</html>

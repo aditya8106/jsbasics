@@ -1,0 +1,30 @@
+<html>
+    <head></head>
+    <body>
+        <img src="https://tse3.mm.bing.net/th/id/OIP.QVBY30VqTi-tlYt_BaoGqAHaEo?pid=Api&P=0&h=220" style="width: 600px;" id="slider">
+        <button id="next" onclick="next()">next</button>
+        <button id="previous" onclick="previous()">previous</button>
+        <script>
+            let img=["https://tse3.mm.bing.net/th/id/OIP.uHaqRdiMzWSMCR2LzsmhtQHaEZ?pid=Api&P=0&h=220",
+            "http://thewowstyle.com/wp-content/uploads/2015/01/nature-images.jpg",
+            "https://tse3.mm.bing.net/th/id/OIP.QVBY30VqTi-tlYt_BaoGqAHaEo?pid=Api&P=0&h=220"]
+                let index = 0;
+                function next(){
+                index++;
+                if (index >= img.length) {
+                    index = 0;
+                }
+                document.getElementById("slider").src = img[index];
+                }
+                function previous(){
+                index--;
+                if (index < 0) {
+                    img.length=-1;
+                }
+                document.getElementById("slider").src = img[index];
+                }
+                setInterval(next,3000);
+
+        </script>
+    </body>
+</html>
